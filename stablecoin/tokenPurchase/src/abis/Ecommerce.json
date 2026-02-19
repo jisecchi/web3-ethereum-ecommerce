@@ -1,0 +1,43 @@
+[
+  "function euroToken() view returns (address)",
+  "function owner() view returns (address)",
+
+  "function registerCompany(string name, string taxId) returns (uint256)",
+  "function getCompany(uint256 companyId) view returns (tuple(uint256 companyId, string name, address companyAddress, string taxId, bool isActive))",
+  "function getCompanyByAddress(address addr) view returns (tuple(uint256 companyId, string name, address companyAddress, string taxId, bool isActive))",
+  "function getAllCompanies() view returns (tuple(uint256 companyId, string name, address companyAddress, string taxId, bool isActive)[])",
+
+  "function addProduct(uint256 companyId, string name, string description, uint256 price, uint256 stock, string ipfsImageHash) returns (uint256)",
+  "function updateProduct(uint256 companyId, uint256 productId, uint256 price, uint256 stock)",
+  "function deactivateProduct(uint256 companyId, uint256 productId)",
+  "function getProduct(uint256 productId) view returns (tuple(uint256 productId, uint256 companyId, string name, string description, uint256 price, uint256 stock, string ipfsImageHash, bool isActive))",
+  "function getAllProducts() view returns (tuple(uint256 productId, uint256 companyId, string name, string description, uint256 price, uint256 stock, string ipfsImageHash, bool isActive)[])",
+  "function getProductsByCompany(uint256 companyId) view returns (tuple(uint256 productId, uint256 companyId, string name, string description, uint256 price, uint256 stock, string ipfsImageHash, bool isActive)[])",
+
+  "function addToCart(uint256 productId, uint256 quantity)",
+  "function removeFromCart(uint256 productId)",
+  "function getCart(address customer) view returns (tuple(uint256 productId, uint256 quantity)[])",
+  "function clearCart()",
+
+  "function createInvoice(uint256 companyId) returns (uint256)",
+  "function getInvoice(uint256 invoiceId) view returns (tuple(uint256 invoiceId, uint256 companyId, address customerAddress, uint256 totalAmount, uint256 timestamp, bool isPaid))",
+  "function getInvoiceItems(uint256 invoiceId) view returns (tuple(uint256 productId, uint256 quantity, uint256 unitPrice)[])",
+  "function getCustomerInvoices(address customer) view returns (tuple(uint256 invoiceId, uint256 companyId, address customerAddress, uint256 totalAmount, uint256 timestamp, bool isPaid)[])",
+  "function getCompanyInvoices(uint256 companyId) view returns (tuple(uint256 invoiceId, uint256 companyId, address customerAddress, uint256 totalAmount, uint256 timestamp, bool isPaid)[])",
+
+  "function processPayment(uint256 invoiceId)",
+
+  "function getCustomer(address addr) view returns (tuple(address customerAddress, uint256 totalOrders, bool exists))",
+  "function getAllCustomers() view returns (tuple(address customerAddress, uint256 totalOrders, bool exists)[])",
+
+  "event CompanyRegistered(uint256 indexed companyId, string name, address companyAddress)",
+  "event ProductAdded(uint256 indexed productId, uint256 indexed companyId, string name, uint256 price)",
+  "event ProductUpdated(uint256 indexed productId)",
+  "event ProductDeactivated(uint256 indexed productId)",
+  "event CartItemAdded(address indexed customer, uint256 productId, uint256 quantity)",
+  "event CartCleared(address indexed customer)",
+  "event InvoiceCreated(uint256 indexed invoiceId, uint256 indexed companyId, address indexed customer, uint256 totalAmount)",
+  "event InvoicePaid(uint256 indexed invoiceId)",
+  "event PaymentProcessed(uint256 indexed invoiceId, address indexed from, address indexed to, uint256 amount)",
+  "event CustomerRegistered(address indexed customerAddress)"
+]
